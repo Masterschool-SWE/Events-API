@@ -47,3 +47,11 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v
+
+      - name: Stop and remove container
+        if: ${{ always() }}
+        run: |
+          if docker container inspect events-api-ci >/dev/null 2>&1; then
+            docker container stop events-api-ci || true
+            docker container rm --force events-api-ci
+          fi
