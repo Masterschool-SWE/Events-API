@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      EVENTS_API_BASE_URL: http://127.0.0.1:5000
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
